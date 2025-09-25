@@ -84,8 +84,7 @@
 
                     case "divide":
                         return div($a,$b);
-                        break;
-
+                        break; 
                     default:
                         return "Invalid Operation";
                 }
