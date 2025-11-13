@@ -65,5 +65,38 @@
 
         ?>
     </table>
+    <h3>Books</h3>
+    <a href = "add_book.php"> Add Book </a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Department</th>
+            <th>Action</th>
+        </tr>
+        
+        <?php 
+            $sql = "SELECT  books.*, department.dept_name from books Left join department on books.dept_id = department.dept_id";
+            $result = $con-> query($sql);
+            while ($row = $result -> fetch_assoc())
+            {
+                 echo "<tr>
+
+                    <td>{$row['book_id']}</td>
+                    <td>{$row['title']}</td>
+                     <td>{$row['author']}</td>
+                      <td>{$row['dept_name']}</td>
+
+                    <td>
+                        <a href='edit_book.php?id={$row['book_id']}'>Edit</a> |
+                        <a href='delete_book.php?id={$row['book_id']}'>Delete</a>
+                    </td>
+                </tr>";
+            }
+        ?>
+    </table>
+
 </body>
 </html>
