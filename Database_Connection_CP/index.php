@@ -74,6 +74,9 @@
             <th>Title</th>
             <th>Author</th>
             <th>Department</th>
+            <th>Subject</th>
+            <th>Price</th>
+            <th>Publication Year</th>
             <th>Action</th>
         </tr>
         
@@ -86,8 +89,11 @@
 
                     <td>{$row['book_id']}</td>
                     <td>{$row['title']}</td>
-                     <td>{$row['author']}</td>
-                      <td>{$row['dept_name']}</td>
+                    <td>{$row['author']}</td>
+                    <td>{$row['dept_name']}</td>
+                    <td>{$row['subject']}</td>
+                    <td>{$row['price']}</td>
+                    <td>{$row['publication_year']}</td>
 
                     <td>
                         <a href='edit_book.php?id={$row['book_id']}'>Edit</a> |

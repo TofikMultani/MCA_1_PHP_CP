@@ -6,8 +6,11 @@ if($_SERVER["REQUEST_METHOD"]=="POST")
     $title = $_POST['title'];
     $author = $_POST['author'];
     $dept_id = $_POST['dept_id'];
+    $subject = $_POST['subject'];
+    $price = $_POST['price'];
+    $publication_year = $_POST['publication_year'];
 
-    $con -> query ("UPDATE books SET  title ='$title', author='$author', dept_id= $dept_id where book_id= $id");
+    $con -> query ("UPDATE books SET  title ='$title', author='$author', dept_id= $dept_id, subject='$subject', price=$price, publication_year=$publication_year where book_id= $id");
 
     header("Location: index.php");
 }
@@ -59,6 +62,10 @@ $departments = $con->query("SELECT * FROM department");
                 }
             ?>
         </select> <br>
+        Subject : <input type="text" name="subject" value="<?php echo $row['subject']; ?>"><br>
+        Price : <input type="number" name="price" value="<?php echo $row['price']; ?>" step="0.01"><br>
+        Publication Year : <input type="number" name="publication_year" value="<?php echo $row['publication_year']; ?>"><br>
+        
         
         <input type="submit" value="Update">
     </form>

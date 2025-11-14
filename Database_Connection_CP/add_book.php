@@ -8,7 +8,10 @@
         $title = $_POST['title'];
         $author = $_POST['author'];
         $dept_id = $_POST['dept_id'];
-        $con->query("INSERT into books(title,author,dept_id) VALUES ('$title','$author',$dept_id)");
+        $subject = $_POST['subject'];
+        $price = $_POST['price'];
+        $publication_year = $_POST['publication_year'];
+        $con->query("INSERT into books(title,author,dept_id,subject,price,publication_year) VALUES ('$title','$author',$dept_id,'$subject',$price,$publication_year)");
         header("Location: index.php");
     }
 ?>
@@ -55,6 +58,9 @@
                 }
             ?>
         </select> <br>
+        Subject : <input type="text" name="subject" required><br>
+        Price : <input type="number" name="price" step="0.01" required><br>
+        Publication Year : <input type="number" name="publication_year" required><br>
         
         <input type="submit" value="Add">
     </form>
