@@ -161,20 +161,20 @@ $book_result = $con->query($book_query);
 
 
     /* Add Department & Add Book Button Style */
-a[href*="add_dept"],
-a[href*="add_book"]{
-    display: inline-block;
-    margin: 10px 0 20px;
-    padding: 10px 20px;
-    background: linear-gradient(135deg, #2563eb, #1e40af);
-    color: #ffffff;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
-    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
+        a[href*="add_dept"],
+        a[href*="add_book"]{
+        display: inline-block;
+        margin: 10px 0 20px;
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        color: #ffffff;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
 
 a[href*="add_dept"]:hover,
 a[href*="add_book"]:hover{
