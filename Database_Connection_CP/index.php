@@ -38,69 +38,161 @@ $book_result = $con->query($book_query);
 
 <style>
     body{
-        font-family: Arial, sans-serif;
-        background-color: #f5f5f5;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #e8f0ff, #f5f9ff);
         margin: 0;
         padding: 20px;
         text-align: center;
+        color: #1f2937;
     }
 
-    h2, h3{
-        margin-top: 25px;
-        color: #333;
+    h2{
+        color: #0f172a;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    h3{
+        margin-top: 30px;
+        color: #1e40af;
+        font-weight: 600;
     }
 
     a{
         text-decoration: none;
-        color: #0066cc;
-        font-weight: bold;
+        color: #2563eb;
+        font-weight: 600;
+        transition: color 0.3s ease;
     }
 
     a:hover{
-        color: #003d80;
+        color: #1e40af;
+    }
+
+    input[type="text"]{
+        padding: 11px 16px;
+        width: 270px;
+        border-radius: 8px;
+        border: 1px solid #c7d2fe;
+        background-color: #ffffff;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input[type="text"]:focus{
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
     }
 
     table{
-        margin: 25px auto;
-        width: 85%;
+        margin: 28px auto;
+        width: 92%;
         border-collapse: collapse;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-        background: white;
-        border-radius: 6px;
+        background-color: #ffffff;
+        border-radius: 10px;
         overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        animation: fadeUp 0.6s ease;
+    }
+
+    @keyframes fadeUp{
+        from{
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to{
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     th{
-        background-color: #007acc;
-        color: white;
-        padding: 12px;
-        font-size: 16px;
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        color: #ffffff;
+        padding: 15px;
+        font-size: 14px;
         text-transform: uppercase;
+        letter-spacing: 0.6px;
     }
 
     td{
-        padding: 12px;
-        border-bottom: 1px solid #dddddd;
-        font-size: 15px;
-        color: #333;
+        padding: 14px;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 14px;
+        color: #374151;
+        transition: background-color 0.25s ease;
+    }
+
+    tr:nth-child(even){
+        background-color: #f8fafc;
     }
 
     tr:hover{
-        background-color: #f0f8ff;
+        background-color: #eef4ff;
+    }
+
+    .pagination{
+        margin-top: 18px;
     }
 
     .pagination a{
         margin: 5px;
-        padding: 8px 12px;
-        background: #007acc;
-        color: white;
-        border-radius: 5px;
+        padding: 9px 16px;
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        color: #ffffff;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pagination a:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
     }
 
     .pagination a.active{
-        background: #003d80;
+        background: linear-gradient(135deg, #1e40af, #0f172a);
     }
+
+
+
+    /* Add Department & Add Book Button Style */
+a[href*="add_dept"],
+a[href*="add_book"]{
+    display: inline-block;
+    margin: 10px 0 20px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a[href*="add_dept"]:hover,
+a[href*="add_book"]:hover{
+    background: linear-gradient(135deg, #1e40af, #0f172a);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.3);
+}
+
+a[href*="add_dept"]:active,
+a[href*="add_book"]:active{
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
 </style>
+
+
+
 
 <script>
     function searchDept()
